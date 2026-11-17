@@ -1,0 +1,12 @@
+build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crystaltools"
+version = "0.1.0"
+description = "Small Blender utilities for crystal structure generation"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+include = ["crystaltools*"]
