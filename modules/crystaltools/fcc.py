@@ -46,6 +46,9 @@ def make_atom(radius, location, cut_normals=None):
     sphere.data.update()
 
 
+# TODO I kindof want to draw all the atoms as spheres, then cut along the 6 faces of the cubes instead of cutting each
+# sphere individually. that'll give me some ability to consider planes in crystal lattices.
+# TODO I want to be able to make any kind of unit cell
 def make_fcc_unit_cell():
     radius = 1.0
     full = 4 * radius / math.sqrt(2.0)
