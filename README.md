@@ -11,9 +11,13 @@ import crystaltools.fcc
 crystaltools.fcc.make_fcc_unit_cell()
 ```
 
+![Face Centered Cubic](./fcc_example.png)
+
 ```python
 import crystaltools.bcc
 crystaltools.bcc.make_bcc_unit_cell()
 ```
+
+![Body Centered Cubic](./bcc_example.png)
 
 This is very much a work-in-progress.
