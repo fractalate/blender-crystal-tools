@@ -1,6 +1,7 @@
 import bpy
 import bmesh
 import math
+from math import pi, tan, atan, sin, asin, cos, acos, exp
 
 
 def make_atom(radius, location, cut_normals=None):
@@ -48,7 +49,7 @@ def make_atom(radius, location, cut_normals=None):
 
 # TODO I kindof want to draw all the atoms as spheres, then cut along the 6 faces of the cubes instead of cutting each
 # sphere individually. that'll give me some ability to consider planes in crystal lattices.
-# TODO I want to be able to make any kind of unit cell
+# TODO I want to be able to make any kind of unit cell, even skewed ones or stretched ones
 def make_fcc_unit_cell():
     radius = 1.0
     full = 4 * radius / math.sqrt(2.0)
@@ -125,3 +126,29 @@ def make_fcc_unit_cell():
         location=(half, half, full),
         cut_normals=[(0, 0, -1)],
     )
+
+# TODO adjust this so I can go from miller indices to a plane
+def draw_plane(miller_indices):
+    # (110)
+    bpy.ops.mesh.primitive_plane_add(size=2*4/2**.5, location=(4/2**.5/2,4/2**.5/2,4/2**.5/2), rotation=(pi/2,0,-pi/4))
+
+    # (111)
+    #lattice_parameter = 4/2**.5
+    #x = lattice_parameter / 2
+    #bpy.ops.mesh.primitive_plane_add(size=5*4/2**.5, location=(x, x, 0), rotation=(-atan(2/2**.5),0,-pi/4))
+
+    plane = bpy.context.object
+ 
+    mat = bpy.data.materials.new(name="Transparent Blue")
+    mat.use_nodes = True
+    
+    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (0.03, 0.2, 1.0, 1.0)
+    bsdf.inputs["Alpha"].default_value = 0.3
+    
+    if hasattr(mat, "surface_render_method"):
+        mat.surface_render_method = 'BLENDED'
+    else:
+        mat.blend_method = 'BLEND'
+    
+    plane.data.materials.append(mat)
